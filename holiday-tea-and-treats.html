@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Holiday Tea and Treats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Cookie&family=Square+Peg&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #3b2a22;
+    --red: #b3262e;
+    --deep-red: #7f1d22;
+    --green: #2d6a4f;
+    --gold: #d4a017;
+    --paper: #fffaf0;
+    --kraft: #f3e4c7;
+    --cream: #fff8ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Quicksand", "Nunito", Georgia, sans-serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    line-height: 1.6;
+    background-color: var(--green);
+    min-height: 100vh;
+  }
+  .flurry {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+  }
+  .flurry span {
+    position: absolute; top: -10%; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,0.25);
+    font-size: 1.1rem; opacity: 0.85; animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(115vh) rotate(360deg); }
+  }
+  main, footer { position: relative; z-index: 1; }
+
+  /* Block header on brown paper with a drop shadow */
+  header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: -30px;
+    padding: 56px 24px 50px;
+    color: var(--cream);
+  }
+  .arc {
+    display: block;
+    filter: drop-shadow(3px 3px 0 var(--red));
+    width: 100%;
+    max-width: 980px;
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .arc text {
+    font-family: "Cookie", cursive;
+    font-size: 96px;
+    fill: var(--cream);
+  }
+  header p {
+    margin: -80px 0 0;
+    font-family: "Square Peg", cursive;
+    font-size: 2.5rem;
+    color: #f0d27a;
+    text-shadow: none;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px 40px;
+  }
+
+  /* Menu panels keep the gingham */
+  .menus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .menu {
+    position: relative;
+    background-color: #e9d6b4;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(179,38,46,0.06) 0 14px, transparent 14px 28px),
+      repeating-linear-gradient(90deg, rgba(179,38,46,0.06) 0 14px, transparent 14px 28px),
+      repeating-linear-gradient(0deg, rgba(45,106,79,0.05) 0 14px, transparent 14px 28px),
+      repeating-linear-gradient(90deg, rgba(45,106,79,0.05) 0 14px, transparent 14px 28px);
+    border-radius: 6px;
+    padding: 110px 40px 40px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+  }
+
+  /* Round sticker sitting on the top edge of each menu panel */
+  .sticker {
+    position: absolute;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 3;
+    width: 150px;
+    height: 150px;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    font-family: "Kalam", "Lora", cursive;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.1;
+    box-shadow: 0 0 0 5px var(--paper), 0 0 0 8px var(--red), 0 8px 14px rgba(0,0,0,0.3);
+  }
+
+  /* Keep the sticker a true circle: drop the section-heading ornaments inside it */
+  .sticker::before, .sticker::after { content: none; display: none; }
+  .sticker { aspect-ratio: 1 / 1; flex: 0 0 auto; }
+
+  /* Each card gets a wrapper so the drop shadow follows the scalloped outline */
+  .frame {
+    position: relative;
+    margin: 22px 0 6px;
+    filter: drop-shadow(0 3px 2px rgba(59,42,34,0.2));
+  }
+  .frame.a { transform: rotate(-0.6deg); }
+  .frame.b { transform: rotate(0.5deg); }
+
+  /* Solid card; the scalloped outline on all four sides is set by the script */
+  .card {
+    background: var(--paper);
+    padding: 26px 26px 24px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-family: "Kalam", "Lora", cursive;
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--green);
+  }
+  .label {
+    display: inline-block;
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    background: #e2b948;
+    border-radius: 999px;
+    padding: 1px 8px;
+    margin: 8px 0 6px;
+  }
+  .card p { margin: 0 0 6px; }
+
+  .steep {
+    margin: 30px 0 0;
+    background: var(--kraft);
+    position: relative;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 24px;
+    text-align: center;
+  }
+  .steep::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 4px solid #ffffff;
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  .steep .dir {
+    display: block;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .steep {
+    font-family: "Quicksand", sans-serif;
+    font-size: 1rem;
+  }
+  .steep strong { color: var(--red); font-weight: 700; }
+
+  footer {
+    text-align: center;
+    padding: 44px 20px 48px;
+  }
+  footer p {
+    font-family: "Square Peg", "Kalam", cursive;
+    font-size: 3rem;
+    line-height: 1.2;
+    color: #f0d27a;
+    margin: 0;
+    text-shadow: none;
+  }
+
+  /* Edit mode: press Ctrl+E (or Cmd+E on a Mac) to turn it on or off */
+  body.editing [data-edit] {
+    outline: 2px dashed rgba(212,160,23,0.85);
+    outline-offset: 4px;
+    cursor: text;
+  }
+  body.editing [data-edit]:focus { outline: 2px solid var(--gold); background: rgba(255,255,255,0.6); }
+  .edit-banner {
+    display: none;
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff8ec; font-size: 0.95rem;
+    padding: 8px 16px; border-radius: 999px; z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  body.editing .edit-banner { display: block; }
+
+  .cane {
+    position: relative;
+    height: 26px;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 13px, var(--cream) 13px 26px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.18);
+    z-index: 2;
+  }
+  .cane::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.28), rgba(0,0,0,0.12));
+    pointer-events: none;
+  }
+
+  @media (max-width: 760px) {
+    .menus { grid-template-columns: 1fr; gap: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flurry" aria-hidden="true">
+  <span style="left:5%; animation-duration: 12s; animation-delay: -2s;">❄</span>
+  <span style="left:17%; animation-duration: 16s; animation-delay: -8s;">✦</span>
+  <span style="left:29%; animation-duration: 11s; animation-delay: -5s;">❅</span>
+  <span style="left:42%; animation-duration: 19s; animation-delay: -12s;">❄</span>
+  <span style="left:55%; animation-duration: 13s; animation-delay: -1s;">✦</span>
+  <span style="left:66%; animation-duration: 15s; animation-delay: -9s;">❅</span>
+  <span style="left:78%; animation-duration: 10s; animation-delay: -4s;">❄</span>
+  <span style="left:90%; animation-duration: 17s; animation-delay: -7s;">✦</span>
+</div>
+
+<div class="cane" aria-hidden="true"></div>
+<header>
+  <svg class="arc" viewBox="0 -30 800 210" role="img" aria-label="Merry Christmas!">
+    <defs><path id="arc-path" d="M 40 150 Q 400 -10 760 150"/></defs>
+    <text><textPath href="#arc-path" startOffset="50%" text-anchor="middle">Merry Christmas!</textPath></text>
+  </svg>
+  <p data-edit="subtitle">from Yassee</p>
+</header>
+
+<main>
+  <div class="menus">
+
+    <section class="menu">
+      <h2 class="sticker" data-edit="h2-teas">Teas</h2>
+
+      <div class="frame a">
+        <section class="card">
+          <h3 data-edit="tea1-name">Spiced Rose Chai</h3>
+          <span class="label" data-edit="tea1-label">Ingredients</span>
+          <p data-edit="tea1-text">Ceylon tea leaves, cinnamon, cardamom, ginger, cloves, anise, rose petals, vanilla powder, crystallized ginger</p>
+        </section>
+      </div>
+
+      <div class="frame b">
+        <section class="card">
+          <h3 data-edit="tea2-name">Chocolate Orange Herbal Tea</h3>
+          <span class="label" data-edit="tea2-label">Ingredients</span>
+          <p data-edit="tea2-text">Honeybush tea leaves, cacao nibs, orange blossoms, dried clementine peel, vanilla powder</p>
+        </section>
+      </div>
+
+      <div class="steep" data-edit="steep">
+        <span class="dir">Directions</span>
+        <strong>Steeping:</strong> Steep both teas for 8 to 10 minutes, then sweeten to taste.<br>
+        <strong>Tip:</strong> A splash of milk or cream is recommended.
+      </div>
+    </section>
+
+    <section class="menu">
+      <h2 class="sticker" data-edit="h2-treats">Treats</h2>
+
+      <div class="frame a">
+        <section class="card">
+          <h3 data-edit="t1-name">Cranberry Pistachio Biscotti</h3>
+          <span class="label" data-edit="t1-label">Flavor notes</span>
+          <p data-edit="t1-text">Crisp and lightly sweet, with tart cranberry, crunchy pistachio, and bright orange. Made for dipping in tea.</p>
+        </section>
+      </div>
+
+      <div class="frame b">
+        <section class="card">
+          <h3 data-edit="t2-name">Double Chocolate Biscotti</h3>
+          <span class="label" data-edit="t2-label">Flavor notes</span>
+          <p data-edit="t2-text">Rich cocoa with pockets of dark and white chocolate. A little indulgent, and wonderful alongside the Chocolate Orange tea.</p>
+        </section>
+      </div>
+
+      <div class="frame a">
+        <section class="card">
+          <h3 data-edit="t3-name">Gingerbread Crinkles</h3>
+          <span class="label" data-edit="t3-label">Flavor notes</span>
+          <p data-edit="t3-text">Soft and chewy with a crackled sugar top, and a deep, cozy spice. They pair nicely with the Spiced Rose Chai.</p>
+        </section>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p data-edit="footer">Enjoy, and happy holidays!</p>
+</footer>
+
+<div class="edit-banner">Edit mode: click any text to change it. Press Ctrl+E (Cmd+E on a Mac) to finish.</div>
+
+<script>
+  (function () {
+    var STORE_KEY = "holiday-tea-copy-edits";
+
+    // Restore any copy edits saved in this browser
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { saved = {}; }
+    document.querySelectorAll("[data-edit]").forEach(function (el) {
+      var key = el.getAttribute("data-edit");
+      if (saved.hasOwnProperty(key)) el.innerHTML = saved[key];
+      el.setAttribute("contenteditable", "false");
+    });
+
+    // Edit mode toggle: Ctrl+E or Cmd+E
+    function setEditing(on) {
+      document.body.classList.toggle("editing", on);
+      document.querySelectorAll("[data-edit]").forEach(function (el) {
+        el.setAttribute("contenteditable", on ? "true" : "false");
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "e" || e.key === "E")) {
+        e.preventDefault();
+        setEditing(!document.body.classList.contains("editing"));
+      }
+    });
+
+    // Save edits in this browser as they're typed
+    document.addEventListener("input", function (e) {
+      var el = e.target.closest && e.target.closest("[data-edit]");
+      if (!el) return;
+      saved[el.getAttribute("data-edit")] = el.innerHTML;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (err) {}
+    });
+  })();
+</script>
+
+<script>
+  // Scalloped (bumped) edges on all four sides of each card.
+  // The paper is inset by R, and a semicircle bulges outward along each edge.
+  (function () {
+    var R = 10; // bump radius in px
+
+    function pathFor(w, h) {
+      var x1 = R, y1 = R, x2 = w - R, y2 = h - R;
+      var edges = [
+        [x1, y1, 1, 0, x2 - x1],
+        [x2, y1, 0, 1, y2 - y1],
+        [x2, y2, -1, 0, x2 - x1],
+        [x1, y2, 0, -1, y2 - y1]
+      ];
+      var d = "M" + x1 + " " + y1;
+      edges.forEach(function (e) {
+        var x0 = e[0], y0 = e[1], dx = e[2], dy = e[3], L = e[4];
+        var n = Math.max(2, Math.floor(L / (2 * R)));
+        var step = L / n;
+        function pt(t) {
+          return (x0 + dx * t).toFixed(2) + " " + (y0 + dy * t).toFixed(2);
+        }
+        for (var k = 0; k < n; k++) {
+          var c = (k + 0.5) * step;
+          d += " L" + pt(c - R) + " A" + R + " " + R + " 0 0 1 " + pt(c + R);
+        }
+        d += " L" + pt(L);
+      });
+      return d + " Z";
+    }
+
+    function apply(el) {
+      var w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h) return;
+      el.style.clipPath = 'path("' + pathFor(w, h) + '")';
+    }
+
+    var cards = document.querySelectorAll(".card");
+    cards.forEach(apply);
+
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function (entries) {
+        entries.forEach(function (en) { apply(en.target); });
+      });
+      cards.forEach(function (el) { ro.observe(el); });
+    } else {
+      window.addEventListener("resize", function () { cards.forEach(apply); });
+    }
+  })();
+</script>
+
+</body>
+</html>
