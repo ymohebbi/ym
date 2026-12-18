@@ -304,7 +304,7 @@
         <section class="card">
           <h3 data-edit="t1-name">Cranberry Pistachio Biscotti</h3>
           <span class="label" data-edit="t1-label">Flavor notes</span>
-          <p data-edit="t1-text">Crisp and lightly sweet, with tart cranberry, crunchy pistachio, and bright orange. Made for dipping in tea.</p>
+          <p data-edit="t1-text">Tart cranberry, crunchy pistachio, and a hint of orange. Pairs well with Spiced Rose Chai tea.</p>
         </section>
       </div>
 
@@ -312,7 +312,7 @@
         <section class="card">
           <h3 data-edit="t2-name">Double Chocolate Biscotti</h3>
           <span class="label" data-edit="t2-label">Flavor notes</span>
-          <p data-edit="t2-text">Rich cocoa with pockets of dark and white chocolate. A little indulgent, and wonderful alongside the Chocolate Orange tea.</p>
+          <p data-edit="t2-text">Rich cocoa with pockets of dark and white chocolate. Pairs well with Chocolate Orange tea.</p>
         </section>
       </div>
 
@@ -320,7 +320,7 @@
         <section class="card">
           <h3 data-edit="t3-name">Gingerbread Crinkles</h3>
           <span class="label" data-edit="t3-label">Flavor notes</span>
-          <p data-edit="t3-text">Soft and chewy with a crackled sugar top, and a deep, cozy spice. They pair nicely with the Spiced Rose Chai.</p>
+          <p data-edit="t3-text">Warm, cozy spices and molasses in a cookie that's crisp outside and lightly chewy inside..</p>
         </section>
       </div>
     </section>
@@ -331,45 +331,6 @@
 <footer>
   <p data-edit="footer">Happy holidays! Love, Yassee</p>
 </footer>
-
-<div class="edit-banner">Edit mode: click any text to change it. Press Ctrl+E (Cmd+E on a Mac) to finish.</div>
-
-<script>
-  (function () {
-    var STORE_KEY = "holiday-tea-copy-edits";
-
-    // Restore any copy edits saved in this browser
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { saved = {}; }
-    document.querySelectorAll("[data-edit]").forEach(function (el) {
-      var key = el.getAttribute("data-edit");
-      if (saved.hasOwnProperty(key)) el.innerHTML = saved[key];
-      el.setAttribute("contenteditable", "false");
-    });
-
-    // Edit mode toggle: Ctrl+E or Cmd+E
-    function setEditing(on) {
-      document.body.classList.toggle("editing", on);
-      document.querySelectorAll("[data-edit]").forEach(function (el) {
-        el.setAttribute("contenteditable", on ? "true" : "false");
-      });
-    }
-    document.addEventListener("keydown", function (e) {
-      if ((e.ctrlKey || e.metaKey) && (e.key === "e" || e.key === "E")) {
-        e.preventDefault();
-        setEditing(!document.body.classList.contains("editing"));
-      }
-    });
-
-    // Save edits in this browser as they're typed
-    document.addEventListener("input", function (e) {
-      var el = e.target.closest && e.target.closest("[data-edit]");
-      if (!el) return;
-      saved[el.getAttribute("data-edit")] = el.innerHTML;
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (err) {}
-    });
-  })();
-</script>
 
 <script>
   // Scalloped (bumped) edges on all four sides of each card.
